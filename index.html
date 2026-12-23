@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Dashboard | ScrapMatch AI{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">CIRCULAR ECONOMY • SMART RECYCLING</p><h1>Turn leftover materials<br><em>into new opportunities.</em></h1><p class="sub">A simple platform prototype connecting recyclable material listings with relevant buyers.</p><a class="button" href="{{ url_for('list_scrap') }}">＋ List your scrap</a></div><div class="hero-art">♻</div></section>
+<section class="stats"><div class="stat"><strong>{{ stats.listings }}</strong><span>Scrap listings</span></div><div class="stat"><strong>{{ stats.buyers }}</strong><span>Registered buyers</span></div><div class="stat"><strong>{{ stats.matches }}</strong><span>Suggested matches</span></div></section>
+<div class="section-head"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Latest listings</h2></div><a href="{{ url_for('listings') }}">View all →</a></div>
+<div class="table-wrap"><table><tr><th>Material</th><th>Category</th><th>Quantity</th><th>Location</th><th></th></tr>
+{% for item in latest %}<tr><td>{{ item.material }}</td><td><span class="pill">{{ item.category }}</span></td><td>{{ item.quantity }} kg</td><td>{{ item.location }}</td><td><a href="{{ url_for('listing_detail', scrap_id=item.id) }}">Details →</a></td></tr>{% else %}<tr><td colspan="5" class="empty">No listings yet. Add your first material listing.</td></tr>{% endfor %}</table></div>
+{% endblock %}
